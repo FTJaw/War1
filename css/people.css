@@ -1,0 +1,311 @@
+/* ========================================
+   PEOPLE.CSS
+   Sekcje: fakty, dla kogo, z warsztatów, kroki, FAQ, CTA
+   Dołącz PO style.css. Korzysta ze zmiennych z style.css.
+   ======================================== */
+
+.people-section { padding: var(--space-2xl) var(--space-lg); }
+.people-section--tight { padding-top: var(--space-xl); padding-bottom: var(--space-xl); }
+.people-inner { max-width: 1100px; margin: 0 auto; }
+
+.people-title {
+    font-size: var(--text-2xl);
+    font-style: italic;
+    text-align: center;
+    margin-bottom: var(--space-sm);
+}
+.people-lead {
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: var(--text-lg);
+    line-height: 1.5;
+    color: var(--color-text-light);
+    text-align: center;
+    max-width: 38rem;
+    margin: 0 auto var(--space-xl);
+}
+
+/* --- przyciski --- */
+.people-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-sm);
+    margin-top: var(--space-lg);
+}
+.people-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0.8rem 2.1rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-text);
+    background: var(--color-text);
+    color: var(--color-bg);
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: 1.2rem;
+    letter-spacing: 0.01em;
+    transition: background 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+}
+.people-btn:hover { background: #55525f; border-color: #55525f; }
+.people-btn--ghost {
+    background: transparent;
+    color: var(--color-text);
+    border-color: var(--color-text-light);
+}
+.people-btn--ghost:hover {
+    background: rgba(169, 188, 203, 0.22);
+    border-color: var(--color-mist);
+}
+@media (max-width: 600px) {
+    .people-actions { flex-direction: column; align-items: stretch; width: 100%; }
+    .hero .people-actions { padding: 0 var(--space-sm); }
+}
+
+/* --- fakty --- */
+.facts {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-lg);
+    max-width: 1100px;
+    margin: 0 auto;
+    text-align: center;
+}
+.facts__main {
+    display: block;
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+    line-height: 1.2;
+    color: var(--color-text);
+    margin-bottom: 0.4rem;
+}
+.facts__note {
+    display: block;
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    color: var(--color-text-light);
+}
+@media (max-width: 800px) {
+    .facts { grid-template-columns: 1fr 1fr; gap: var(--space-lg) var(--space-md); }
+}
+
+/* --- dla kogo --- */
+.audiences {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(0.75rem, 2vw, 1.5rem);
+}
+.audience {
+    border-radius: 28px;
+    padding: var(--space-xl) var(--space-lg);
+}
+.audience:nth-child(1) { background: rgba(185, 198, 177, 0.28); }
+.audience:nth-child(2) { background: rgba(228, 196, 198, 0.32); }
+.audience:nth-child(3) { background: rgba(169, 188, 203, 0.24); }
+.audience__title {
+    font-size: var(--text-xl);
+    font-style: italic;
+    font-weight: 400;
+    margin-bottom: var(--space-sm);
+}
+.audience__text {
+    font-size: var(--text-sm);
+    line-height: 1.75;
+    color: var(--color-text);
+}
+.audience__text + .audience__text { margin-top: 0.8rem; color: var(--color-text-light); }
+@media (max-width: 900px) {
+    .audiences { grid-template-columns: 1fr; }
+    .audience { padding: var(--space-lg); }
+}
+
+/* --- z warsztatów (zdjęcia z przebiegu) --- */
+.moments {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-auto-rows: clamp(190px, 26vw, 320px);
+    gap: clamp(0.75rem, 2vw, 1.5rem);
+    max-width: 1300px;
+    margin: 0 auto;
+}
+.moment {
+    position: relative;
+    margin: 0;
+    grid-column: span 2;
+    overflow: hidden;
+    border-radius: 22px;
+    background: rgba(169, 188, 203, 0.25);
+}
+.moment:nth-child(1) { grid-column: span 4; }
+.moment img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.moment:hover img { transform: scale(1.03); }
+.moment__caption {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    padding: 2.2rem var(--space-md) var(--space-sm);
+    background: linear-gradient(to top, rgba(40, 36, 50, 0.45), transparent);
+    color: #fff;
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: 1.1rem;
+    line-height: 1.3;
+}
+.moments--three .moment:nth-child(n) { grid-column: span 2; }
+.moments--three .moment:nth-child(1) { grid-column: span 3; }
+.moments--three .moment:nth-child(2) { grid-column: span 3; }
+.moments--three .moment:nth-child(3) { grid-column: span 6; }
+
+/* telefon: przewijany pasek zdjęć, kolejne wystaje zza krawędzi */
+@media (max-width: 768px) {
+    .moments,
+    .moments--three {
+        display: flex;
+        gap: 0.75rem;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        padding: 0 var(--space-lg) 0.5rem;
+        margin: 0 calc(var(--space-lg) * -1);
+        scroll-padding: 0 var(--space-lg);
+    }
+    .moment,
+    .moments--three .moment:nth-child(n) {
+        flex: 0 0 78%;
+        aspect-ratio: 4 / 5;
+        scroll-snap-align: start;
+    }
+}
+.moments-note {
+    text-align: center;
+    margin-top: var(--space-md);
+    font-family: var(--font-heading);
+    font-style: italic;
+    color: var(--color-text-light);
+}
+
+/* --- kroki: tu kolejność ma znaczenie, więc numeracja --- */
+.steps {
+    list-style: none;
+    counter-reset: step;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-xl);
+    max-width: 1000px;
+    margin: 0 auto;
+}
+.step { counter-increment: step; }
+.step::before {
+    content: counter(step);
+    display: block;
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: 3rem;
+    line-height: 1;
+    color: var(--color-mist);
+    margin-bottom: var(--space-sm);
+}
+.step__title {
+    font-size: var(--text-xl);
+    font-style: italic;
+    font-weight: 400;
+    margin-bottom: 0.4rem;
+}
+.step__text {
+    font-size: var(--text-sm);
+    line-height: 1.7;
+    color: var(--color-text-light);
+}
+@media (max-width: 800px) {
+    .steps { grid-template-columns: 1fr; gap: var(--space-lg); }
+    .step { display: grid; grid-template-columns: 2.5rem 1fr; column-gap: var(--space-sm); }
+    .step::before { grid-row: span 2; font-size: 2.4rem; margin: 0; }
+}
+
+/* --- FAQ --- */
+.faq { max-width: 720px; margin: 0 auto; }
+.faq details { border-bottom: 1px solid rgba(61, 59, 70, 0.1); }
+.faq summary {
+    cursor: pointer;
+    list-style: none;
+    min-height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    padding: 0.8rem 0;
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: var(--text-lg);
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+    content: '+';
+    font-style: normal;
+    font-size: 1.5rem;
+    color: var(--color-text-light);
+    transition: transform 0.3s ease;
+}
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq__answer {
+    padding: 0 0 var(--space-md);
+    font-size: var(--text-sm);
+    line-height: 1.75;
+    color: var(--color-text-light);
+}
+
+/* --- pasek z zaproszeniem do kontaktu --- */
+.people-cta {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: var(--space-xl) var(--space-lg);
+    border-radius: 28px;
+    background: rgba(228, 196, 198, 0.28);
+    text-align: center;
+}
+.people-cta .people-lead { margin-bottom: 0; }
+.people-cta .people-title { margin-bottom: var(--space-sm); }
+.people-cta__mail {
+    display: block;
+    margin-top: var(--space-md);
+    font-size: var(--text-sm);
+    color: var(--color-text-light);
+}
+.people-cta__mail a { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 768px) {
+    .people-section { padding: var(--space-xl) var(--space-md); }
+    .people-cta { margin: 0 var(--space-md); padding: var(--space-lg) var(--space-md); }
+}
+
+/* --- mniej symetrii, bardziej „ręcznie” (desktop) --- */
+@media (min-width: 901px) {
+    .audience:nth-child(2) { margin-top: 1.6rem; }
+    .audience:nth-child(3) { margin-top: 0.6rem; }
+    .moment:nth-child(2) { border-radius: 22px 22px 22px 90px; }
+    .moment:nth-child(3) { border-radius: 90px 22px 22px 22px; }
+}
+.moment__caption { font-size: 1.05rem; }
+
+/* tytuł bez opisu pod spodem */
+.people-title:last-child { margin-bottom: var(--space-lg); }
+.audience { padding: var(--space-lg); }
+
+/* pierwsze dwa zdjęcia z warsztatów: wyższe, żeby nic nie ucinało kadru */
+.moments { grid-template-rows: clamp(300px, 44vw, 560px); }
+.moments--three { grid-template-rows: clamp(300px, 44vw, 560px); grid-auto-rows: clamp(240px, 34vw, 440px); }
+@media (max-width: 768px) {
+    .moments,
+    .moments--three { grid-template-rows: none; }
+    .moment:nth-child(1),
+    .moment:nth-child(2),
+    .moments--three .moment:nth-child(1),
+    .moments--three .moment:nth-child(2) { aspect-ratio: 2 / 3; }
+}
